@@ -23,8 +23,6 @@ public class SlidingTile implements Problem<List<Integer>, String> {
         );
      */
 
-    public SlidingTile() { }
-
     public List<Tuple<List<Integer>, String>> execution(List<Integer> puzzlePhase){
         int index = puzzlePhase.indexOf(0);
 
@@ -78,6 +76,17 @@ public class SlidingTile implements Problem<List<Integer>, String> {
         }
 
         return list;
+    }
+
+    public int getEstimatedDistance(List<Integer> puzzle) {
+        int counter = 0;
+        for (int i = 0; i < puzzle.size(); i++) {
+            if (puzzle.get(i) != goalState.get(i)) {
+                counter += 1;
+            }
+        }
+
+        return counter;
     }
 
     public List<Integer> initialState() { return initialState; }

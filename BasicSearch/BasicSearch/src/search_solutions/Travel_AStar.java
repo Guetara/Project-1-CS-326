@@ -39,8 +39,6 @@ public class Travel_AStar extends BaseSearch<String, String> {
     }
 
     public static void main(String[] args) {
-        System.out.println(new File("").getAbsolutePath());
-
         Travel_AStar agent = new Travel_AStar("BasicSearch/BasicSearch/RomaniaMap.txt",
                 "BasicSearch/BasicSearch/RomaniaMapEstimates.txt");
         agent.search();
