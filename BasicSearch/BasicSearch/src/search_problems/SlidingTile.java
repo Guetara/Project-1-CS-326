@@ -78,6 +78,7 @@ public class SlidingTile implements Problem<List<Integer>, String> {
         return list;
     }
 
+    /*
     public int getEstimatedDistance(List<Integer> puzzle) {
         int counter = 0;
         for (int i = 0; i < puzzle.size(); i++) {
@@ -87,6 +88,19 @@ public class SlidingTile implements Problem<List<Integer>, String> {
         }
 
         return counter;
+    }
+     */
+
+    public int getEstimatedDistance(List<Integer> puzzle) {
+        int sum = 0;
+        int difference;
+
+        for(int i = 1; i <= puzzle.size(); i++) {
+            difference = Math.abs(puzzle.indexOf(i) - goalState.indexOf(i));
+            sum += difference;
+        }
+
+        return sum;
     }
 
     public List<Integer> initialState() { return initialState; }
