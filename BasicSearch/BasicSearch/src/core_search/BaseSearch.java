@@ -52,6 +52,7 @@ public class BaseSearch<S,A> {
                 }
             }
         }
+        System.out.println("Failed");
         return false;
     }
 

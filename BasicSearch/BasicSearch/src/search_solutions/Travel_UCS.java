@@ -14,7 +14,7 @@ public class Travel_UCS extends BaseSearch<String, String> {
     }
 
     public static void main(String[] args) {
-        Travel_UCS t = new Travel_UCS("RomaniaMap.txt");
+        Travel_UCS t = new Travel_UCS("BasicSearch/BasicSearch/RomaniaMap.txt");
         t.search();
     }
 

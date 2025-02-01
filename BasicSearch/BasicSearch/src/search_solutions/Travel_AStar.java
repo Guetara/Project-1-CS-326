@@ -5,6 +5,7 @@ import core_search.Node;
 import core_search.SortedQueue;
 import search_problems.Travel;
 
+import java.io.File;
 import java.util.Comparator;
 
 public class Travel_AStar extends BaseSearch<String, String> {
@@ -38,8 +39,10 @@ public class Travel_AStar extends BaseSearch<String, String> {
     }
 
     public static void main(String[] args) {
-        Travel_AStar agent = new Travel_AStar("BasicSearch/RomaniaMap.txt",
-                "BasicSearch/RomaniaMapEstimates.txt");
+        System.out.println(new File("").getAbsolutePath());
+
+        Travel_AStar agent = new Travel_AStar("BasicSearch/BasicSearch/RomaniaMap.txt",
+                "BasicSearch/BasicSearch/RomaniaMapEstimates.txt");
         agent.search();
     }
 }

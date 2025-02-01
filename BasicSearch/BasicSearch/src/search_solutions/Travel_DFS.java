@@ -10,7 +10,7 @@ public class Travel_DFS extends BaseSearch<String, String> {
     }
 
     public static void main(String[] args){
-        Travel_DFS t = new Travel_DFS("RomaniaMap.txt");
+        Travel_DFS t = new Travel_DFS("BasicSearch/BasicSearch/RomaniaMap.txt");
         t.search();
     }
 

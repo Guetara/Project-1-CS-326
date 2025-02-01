@@ -11,7 +11,7 @@ public class SlidingTile implements Problem<List<Integer>, String> {
             List.of(7, 2, 4, 5, 0, 6, 8, 3, 1)
     );
     private final List<Integer> goalState = new ArrayList<>(
-            List.of(0,1,2,3,4,5,6,7,8,9)
+            List.of(0,1,2,3,4,5,6,7,8)
     );
     /* test cases
     private final List<Integer> initialState = new ArrayList<>(
@@ -22,21 +22,19 @@ public class SlidingTile implements Problem<List<Integer>, String> {
         List.of(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0)
         );
      */
-    private final List<Integer> Solver;
 
-    public SlidingTile(List<Integer> solver) {
-        this.Solver = solver;
-
-    }
+    public SlidingTile() { }
 
     public List<Tuple<List<Integer>, String>> execution(List<Integer> puzzlePhase){
         int index = puzzlePhase.indexOf(0);
 
         int n = (int) Math.sqrt(puzzlePhase.size());
+        int size = puzzlePhase.size();
 
         List<Tuple<List<Integer>, String>> list = new ArrayList<>();
 
-        if (index + n <= 8){
+        if (index + n < size){
+
             List<Integer> copy = new ArrayList<>(puzzlePhase);
 
             copy.set(index, copy.get(index + n));
@@ -56,23 +54,25 @@ public class SlidingTile implements Problem<List<Integer>, String> {
 
             list.add(t);
         }
-        if(index + 1 < puzzlePhase.size() && index + 1 == index / n) {
-            List<Integer> copy = new ArrayList<>(puzzlePhase);
-
-            copy.set(index, copy.get(index - 1));
-            copy.set(index - 1, 0);
-
-            Tuple<List<Integer>, String> t = new Tuple<>(copy, "Left", 1);
-
-            list.add(t);
-        }
-        if(index - 1 >= 0 && index - 1 == index / n) {
+        if(index + 1 < size && (index + 1 ) / n == index / n) {
             List<Integer> copy = new ArrayList<>(puzzlePhase);
 
             copy.set(index, copy.get(index + 1));
-            copy.set(index + 1 , 0);
+            copy.set(index + 1, 0);
 
-            Tuple<List<Integer>, String> t = new Tuple<>(copy, "Up", 1);
+
+            Tuple<List<Integer>, String> t = new Tuple<>(copy, "Right", 1);
+
+            list.add(t);
+        }
+        if(index - 1 >= 0 && (index - 1) / n == index / n) {
+            List<Integer> copy = new ArrayList<>(puzzlePhase);
+
+            copy.set(index, copy.get(index - 1));
+            copy.set(index - 1 , 0);
+
+
+            Tuple<List<Integer>, String> t = new Tuple<>(copy, "Left", 1);
 
             list.add(t);
         }

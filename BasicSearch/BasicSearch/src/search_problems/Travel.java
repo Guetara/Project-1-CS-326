@@ -102,7 +102,7 @@ public class Travel implements Problem<String,String> {
 
     //for testing only
     public static void main(String[] args){
-        Travel t = new Travel("BasicSearch/RomaniaMap.txt","RomaniaMapEstimates.txt");
+        Travel t = new Travel("BasicSearch/BasicSearch/RomaniaMap.txt","BasicSearch/BasicSearch/RomaniaMapEstimates.txt");
         StringBuilder builder = new StringBuilder();
         for(Map.Entry<String,List<Tuple<String,String>>> entry : t.transitionModel.entrySet()){
             builder.append(!builder.isEmpty() ? "\n" : "")
