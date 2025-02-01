@@ -12,7 +12,7 @@ import java.util.*;
  *  To implement a specific search algorithm (such as BFS, DFS, etc.),
  *  extend this class and provide an implementation of the PriorityQueue
  *
- *  Type parameters:
+ *  Type parameters:Hillary, Josh
  *      S: the data type of states
  *      A: the data type of actions
  *  */
